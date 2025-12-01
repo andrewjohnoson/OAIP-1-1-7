@@ -52,10 +52,15 @@ void solveFirstProblem(void) {
     srand(time(0));
 
     int n, m;
-    float** a;
     std::cout << "Введите размеры массива (натуральные числа, вводятся в разных строчках):" << std::endl;
     n = inputNatural();
     m = inputNatural();
+    
+    float** a = new float*[n];
+
+    for (int i = 0; i < n; i++) {
+        a[i] = new float[m];
+    }
 
     randomFloatMatrix(a, n, m);
 
@@ -119,12 +124,12 @@ void swapMinMax(float **matrix, int n, int m) {
     return;
 }
 
-void randomFloatMatrix(float** x, int n, int m, float range, float offset) {
+void randomFloatMatrix(float** matrix, int n, int m, float range, float offset) {
     srand(time(0));
-    float **matrix = new float*[n];
-    for (int i = 0; i < n; i++) {
-        matrix[i] = new float[m];
-    }
+    // matrix = new float*[n];
+    // for (int i = 0; i < n; i++) {
+    //     matrix[i] = new float[m];
+    // }
 
     for (int i = 0; i < n; i++) {
         for (int j = 0; j < m; j++) {
